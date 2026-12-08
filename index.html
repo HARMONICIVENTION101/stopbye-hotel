@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stopbye Hotel & Suites | Adavi, Kogi State</title>
+  <style>
+    :root {
+      --primary: #dc2626;
+      --primary-dark: #991b1b;
+      --accent: #facc15;
+      --green: #16a34a;
+      --dark: #0b1630;
+      --dark-alt: #132247;
+      --light: #f8fafc;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--light);
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .top-bar {
+      background: #060d1f;
+      color: #fff;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .wa-number-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .wa-number-link:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+
+    .brand-monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff, #f1f5f9);
+      border: 2.5px solid #d97706;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .brand-text {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      margin-left: 1.25rem;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .coded-banner {
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #0b1630 55%, #060d1f 100%);
+      color: #fff;
+      padding: 3.25rem 1.25rem 2.5rem;
+      border-bottom: 5px solid var(--primary);
+    }
+
+    .banner-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .banner-emblem {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .banner-emblem span {
+      font-size: 1.75rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #dc2626 50%, #0f172a 50%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .banner-title {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1;
+      color: #ef4444;
+      text-shadow: 0 3px 0 #ffffff, 0 6px 18px rgba(0, 0, 0, 0.5);
+      margin-bottom: 0.35rem;
+    }
+
+    .banner-subtitle {
+      font-size: clamp(1.25rem, 3vw, 2rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+    }
+
+    .banner-address {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1.75rem;
+    }
+
+    .banner-pills {
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .pill {
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .pill-red {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .pill-yellow {
+      background: #facc15;
+      color: #0f172a;
+    }
+
+    .pill-green {
+      background: #15803d;
+      color: #fff;
+    }
+
+    .banner-contact-bar {
+      background: #060d1f;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .banner-contact-bar a {
+      color: #4ade80;
+      text-decoration: none;
+      font-size: 1.25rem;
+    }
+
+    .banner-contact-bar a:hover {
+      text-decoration: underline;
+    }
+
+    .action-strip {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+    }
+
+    .action-strip p {
+      max-width: 720px;
+      margin: 0 auto 1.15rem;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.25rem 1.25rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.95rem;
+      color: #0f172a;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      border-top: 4px solid var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+      color: #0f172a;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-box {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 14px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 1.85rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      margin-bottom: 0.75rem;
+    }
+
+    .address-highlight {
+      color: var(--accent) !important;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem !important;
+    }
+
+    footer {
+      background: #060d1f;
+      color: #94a3b8;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>Opposite New Zango, Adavi, Kogi State, Nigeria.</span>
+    <span>
+      WhatsApp:
+      <a href="https://wa.me/2348067025942?text=Hello%20Stopbye%20Hotel%20%26%20Suites%2C%20I%20would%20like%20to%20make%20an%20inquiry."
+         class="wa-number-link" target="_blank" rel="noopener">08067025942</a>
+    </span>
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-monogram">SH</div>
+        <div class="brand-text">STOPBYE<span>Hotel &amp; Suites</span></div>
+      </a>
+      <nav>
+        <a href="#offerings">Menu &amp; Services</a>
+        <a href="#rooms">Suites</a>
+        <a href="#contact">Location &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="coded-banner">
+    <div class="banner-inner">
+      <div class="banner-emblem"><span>SH</span></div>
+      <h1 class="banner-title">STOPBYE</h1>
+      <div class="banner-subtitle">HOTEL &amp; SUITES</div>
+      <div class="banner-address">Opposite New Zango, Adavi, Kogi State, Nigeria.</div>
+
+      <div class="banner-pills">
+        <div class="pill pill-red">Restaurant</div>
+        <div class="pill pill-yellow">Arabian Tea</div>
+        <div class="pill pill-green">Soft Drinks</div>
+        <div class="pill pill-red">Fresh Fish</div>
+        <div class="pill" style="background:#0f172a; color:#fff;">Shawarma &amp; Pizza</div>
+      </div>
+
+      <div class="banner-contact-bar">
+        <span>Call or WhatsApp:</span>
+        <a href="https://wa.me/2348067025942?text=Hello%20Stopbye%20Hotel%20%26%20Suites%2C%20I%20would%20like%20to%20make%20an%20inquiry."
+           target="_blank" rel="noopener">08067025942</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-strip">
+    <p>
+      Welcome to <strong>Stopbye Hotel &amp; Suites</strong>—your destination in Adavi for comfortable rooms,
+      freshly prepared meals, Arabian tea, cold soft drinks, fresh fish, and shawarma &amp; pizza.
+    </p>
+    <div class="btn-group">
+      <a href="https://wa.me/2348067025942?text=Hello%20Stopbye%20Hotel%20%26%20Suites%2C%20I%20would%20like%20to%20make%20an%20inquiry."
+         class="btn btn-primary" target="_blank" rel="noopener">
+        WhatsApp 08067025942
+      </a>
+      <a href="https://wa.me/2348067025942?text=Hello%20Stopbye%20Hotel%20%26%20Suites%2C%20I%20would%20like%20to%20book%20a%20room%20or%20order%20food."
+         class="btn btn-secondary" target="_blank" rel="noopener">
+        Book / Order on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <section id="offerings">
+    <div class="section-title">
+      <h2>Restaurant &amp; Refreshments</h2>
+      <p>Freshly prepared daily for walk-in diners and lodge guests</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Restaurant</h3>
+        <p>Delicious, freshly cooked local and continental meals served hot.</p>
+      </div>
+      <div class="card">
+        <h3>Arabian Tea</h3>
+        <p>Rich, aromatic spiced tea brewed fresh to refresh and unwind.</p>
+      </div>
+      <div class="card">
+        <h3>Soft Drinks</h3>
+        <p>Chilled Coca-Cola, Fanta, Sprite, Pepsi, and other cold refreshments.</p>
+      </div>
+      <div class="card">
+        <h3>Fresh Fish</h3>
+        <p>Well-seasoned fresh fish grilled and garnished to perfection.</p>
+      </div>
+      <div class="card">
+        <h3>Shawarma &amp; Pizza</h3>
+        <p>Hot, loaded shawarma wraps and cheesy oven-baked pizza.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms">
+    <div class="section-title">
+      <h2>Hotel &amp; Suites</h2>
+      <p>Clean, serene, and comfortable lodging in Adavi, Kogi State</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Standard Rooms</h3>
+        <p>Comfortable, well-maintained rooms ideal for restful overnight stays.</p>
+      </div>
+      <div class="card">
+        <h3>Executive Suites</h3>
+        <p>Spacious suites designed for extra comfort, privacy, and relaxation.</p>
+      </div>
+      <div class="card">
+        <h3>Hospitality &amp; Lounge</h3>
+        <p>Easy access to our kitchen, Arabian tea spot, and chilled drinks throughout your stay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Visit, Book, or Order Today</h2>
+      <p>
+        Tap the number or button below to message Stopbye Hotel &amp; Suites directly on WhatsApp:
+        <a href="https://wa.me/2348067025942?text=Hello%20Stopbye%20Hotel%20%26%20Suites%2C%20I%20want%20to%20book%20a%20room%20or%20order%20food."
+           class="wa-number-link" target="_blank" rel="noopener">08067025942</a>
+      </p>
+      <p class="address-highlight">Opposite New Zango, Adavi, Kogi State, Nigeria.</p>
+      <div class="btn-group">
+        <a href="https://wa.me/2348067025942?text=Hello%20Stopbye%20Hotel%20%26%20Suites%2C%20I%20want%20to%20book%20a%20room%20or%20order%20food."
+           class="btn btn-primary" target="_blank" rel="noopener">
+          Message 08067025942 on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      &copy; <span id="year"></span> Stopbye Hotel &amp; Suites • Opposite New Zango, Adavi, Kogi State, Nigeria. •
+      WhatsApp:
+      <a href="https://wa.me/2348067025942?text=Hello%20Stopbye%20Hotel%20%26%20Suites%2C%20I%20would%20like%20to%20make%20an%20inquiry."
+         target="_blank" rel="noopener">08067025942</a>
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
